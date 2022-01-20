@@ -1,0 +1,1 @@
+The goal of this project was simple: find a way to generate graphics after the fact to be included in videos. As a result the overlays are generated assuming one single lap has been exported from MOTEC.
