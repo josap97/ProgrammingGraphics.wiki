@@ -10,12 +10,7 @@ pip install numpy
 pip install opencv-python
 pip install Pillow
 ```
-Unpack the python files and filestructure in the repositry to a folder on you desktop and change the `runGraphics.bat` file to match your installation.
-
-In order to be able to run the webclient, make sure to have `streamlit` installed by
-```sh
-pip install streamlit
-```
+Unpack the python files and file structure in the repository to a folder on your desktop and change the `runGraphics.bat` file to match your installation. This file will run python on `main.py`.
 ## Data Preparation
 The script uses MOTEC data to create graphics but, for some reason, you cannot just use raw exports. The script will convert each and every sample of data you give as input, this means that if you want graphics for a single lap you must only export that single lap. The script will not look for your fastest lap or detect complete laps, it will just convert the entire exported range of data. Make sure to do the following.
 1. Open the data you want converted in MOTEC i2 Pro and export them to a CSV and save it somewhere else on your system
@@ -24,7 +19,7 @@ The script uses MOTEC data to create graphics but, for some reason, you cannot j
     a. `sim` is the sim from which the data is gathered. Currently options are `AC,ACC`
     b. `name` is the driver name using normal latin characters
     c. `number` is the number of the driver in the file, limited to max 3 numbers
-    d1. `team` is the team name the driver drives for in `F2`. You can add teams by adding to the `assets/config.ini` file. By default you can choose for the following:
+    d1. `team` is the team name the driver drives for in `F2`. You can add teams by adding to the `assets/config.ini` file. By default you can choose the following:
         * ferrari
         * forceIndia
         * haas
@@ -46,7 +41,7 @@ The script uses MOTEC data to create graphics but, for some reason, you cannot j
     f. `series` series to determine the overlay style. Options are: `F1,GT`
     g. `info` is a container for any information you want to add to the file name, the script does not look at this so if free to fill in as you please
 
-Please note, the `endurance` graphics blurring requires each frame to be generated before a blurr is applied to it and pasted over twice. As a result, these graphics are noticeably slower to run this is why it is disabled by default. To enable it change `enableEnduranceBlur = false` to `enableEnduranceBlur = true` in the `config.ini`. To regain the blurring effect, apply the alpha glow effect in Premiere Pro. A preset has been provided in `assets/endurance/premiereProPreset.prfpset`.
+Please note, the `endurance` graphics blurring requires each frame to be generated before a blur is applied to it and pasted over twice. As a result, these graphics are noticeably slower to run this is why it is disabled by default. To enable it change `enableEnduranceBlur = false` to `enableEnduranceBlur = true` in the `config.ini`. To regain the blurring effect, apply the alpha glow effect in Premiere Pro. A preset has been provided in `assets/endurance/premiereProPreset.prfpset`.
 ## Running the code
 That's it, all the preparation has been done and you can run the `*.bat` file or open the `main.py` file in a Python interpreter and run it. This will automatically run the code for all csv files located in the data folder and export the video with the same name in the `/output/` folder.
 ## Using the resulting video
@@ -57,7 +52,7 @@ It is not possible to generate a video with transparency layers, this is why the
 4. In the `Effect Controls` pane, click the colour picker icon and click on the blue background
 5. You can now finetune the look by changing the other sliders, I found that leaving the Setting to `Default` looks best
 ## Customisation
-It is possible to customise the way the graphics look by changing the images in `assets` to match what you want them to look like. The photoshop files are provided. However, do make sure that you export the files under the same name and with the same resolution! Equal aspect ratio simply is not enough as the images are pasted on the frame directly without any resizing. I may add this in the future but do not really see the point of spending that time for now.
+It is possible to customise the way the graphics look by changing the images in `assets` to match what you want them to look like. The photoshop files are provided. However, do make sure that you export the files under the same name and with the same resolution! An equal aspect ratio simply is not enough as the images are pasted on the frame directly without any resizing. I may add this in the future but do not really see the point of spending that time for now.
 
 ## Sources
 Bebas font used in the endurance overlay sourced from: https://fonts.google.com/specimen/Bebas+Neue
